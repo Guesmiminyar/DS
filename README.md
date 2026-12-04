@@ -38,3 +38,37 @@ Aprés la creaction d'un projet python qui nous permet d'ajouter,afficher et rec
 
 
 
+
+Gestion des tâches quotidiennes
+
+Application Python en mode console qui permet de gérer une liste de tâches quotidiennes. Chaque tâche est identifiée par un numéro et possède un titre. Tout le code se trouve dans un seul fichier : main.py.
+
+Fonctionnalités
+Menu	Description
+1 – Ajouter une tâche	Demande le titre, refuse une saisie vide, ajoute la tâche à la liste.
+2 – Afficher les tâches	Affiche toutes les tâches avec leur numéro (message si la liste est vide).
+3 – Rechercher une tâche	Demande un mot-clé et affiche les tâches dont le titre le contient (sans tenir compte des majuscules).
+0 – Quitter	Ferme le programme. Toute autre option affiche un message d'erreur.
+Étapes réalisées
+Création de la liste taches pour stocker les titres.
+Création des fonctions afficher_menu(), ajouter_tache(), afficher_taches() et rechercher_tache().
+Création de la boucle while principale dans la fonction main() avec les conditions if / elif / else.
+Gestion des erreurs : titre vide, mot-clé vide, option de menu invalide.
+Tests manuels de chaque option du menu.
+Exécution (VS Code)
+Ouvrir le dossier du projet dans VS Code.
+Ouvrir le fichier main.py.
+Cliquer sur le bouton « Run Python File » (icône ▶ en haut à droite de l'éditeur).
+Utiliser le menu dans le terminal intégré en saisissant le numéro de l'option puis Entrée.
+Exemple
+=== GESTION DES TÂCHES ===
+1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter
+Votre choix : 1
+Titre de la tâche : Réviser Python
+Tâche ajoutée avec succès.
+Prérequis
+Python 3 installé
+VS Code avec l'extension Python
+
+
+
