@@ -8,11 +8,21 @@ Fonctionnalités : ajouter, afficher, rechercher une tâche.
 taches = []
 
 
-def afficher_menu():
+"""def afficher_menu():
     """Affiche le menu principal."""
     print()
     print("=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter")   
+    print("1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter")"""
+
+def afficher_taches():
+    """Affiche toutes les tâches avec leur numéro."""
+    if len(taches) == 0:
+        print("Aucune tâche dans la liste.")
+    else:
+        print("--- Liste des tâches ---")
+        for i in range(len(taches)):
+            print(f"{i + 1}. {taches[i]}")
+        print(f"Total : {len(taches)} tâche(s)")   
 
 
 def ajouter_tache():
