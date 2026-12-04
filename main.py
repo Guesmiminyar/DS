@@ -13,6 +13,7 @@ def afficher_menu():
     print()
     print("=== GESTION DES TÂCHES ===")
     print("1. Ajouter une tâche   2. Afficher   3. Rechercher  4. Supprimer  0. Quitter")
+    print("1. Ajouter une tâche 2. Afficher  3. Rechercher 4.modifier 0. Quitter")
 
 def afficher_taches():
     """Affiche toutes les tâches avec leur numéro."""
@@ -24,6 +25,21 @@ def afficher_taches():
             print(f"{i + 1}. {taches[i]}")
         print(f"Total : {len(taches)} tâche(s)")   
 
+def modifier_tache():
+    """Choisit une tâche par son numéro et remplace son titre."""
+    afficher_taches()
+    indice = demander_numero()
+    if indice is None:
+        return
+
+    nouveau_titre = input("Nouveau titre : ").strip()
+    if nouveau_titre == "":
+        print("Erreur : le titre ne peut pas être vide.")
+    else:
+        taches[indice]["titre"] = nouveau_titre
+        sauvegarder()
+        print("Tâche modifiée avec succès.")
+
 
 def ajouter_tache():
     """Demande un titre et l'ajoute à la liste (refuse une saisie vide)."""
@@ -33,6 +49,9 @@ def ajouter_tache():
     else:
         taches.append(titre)
         print("Tâche ajoutée avec succès.")
+
+
+
 def rechercher_tache():
     """Affiche les tâches dont le titre contient le mot-clé saisi."""
     mot_cle = input("Mot-clé à rechercher : ").strip().lower()
@@ -97,6 +116,8 @@ def main():
             rechercher_tache()
         elif choix == "4":
             supprimer_tache()
+        elif choix =="4":
+            modifier_tache()    
         elif choix == "0":
             print("Au revoir !")
             continuer = False
