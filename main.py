@@ -1,4 +1,4 @@
-print("Bienvenue dans le programme de gestion des ventes")
+print("Bienvenue dans le p rogramme de gestion des ventes")
 ventes = []
 prochain_id = 1
 
