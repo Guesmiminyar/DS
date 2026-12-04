@@ -12,8 +12,8 @@ def afficher_menu():
     """Affiche le menu principal."""
     print()
     print("=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche   2. Afficher   3. Rechercher  4. Supprimer  0. Quitter")
-    print("1. Ajouter une tâche 2. Afficher  3. Rechercher 4.modifier 0. Quitter")
+    print("1. Ajouter une tâche   2. Afficher   3. Rechercher  4. Supprimer 5.Modifier  0. Quitter")
+   
 
 def afficher_taches():
     """Affiche toutes les tâches avec leur numéro."""
@@ -98,7 +98,35 @@ def rechercher_tache():
         print("Tâche supprimée avec succès.")
     else:
         print("Suppression annulée.")
+def supprimer_tache():
+    """Choisit une tâche par son numéro, demande confirmation puis la retire."""
+    if len(taches) == 0:
+        print("Aucune tâche à supprimer.")
+        return
 
+    afficher_taches()
+    saisie = input("Numéro de la tâche à supprimer : ").strip()
+
+    # Vérifier que la saisie est bien un nombre entier
+    if not saisie.isdigit():
+        print("Erreur : veuillez saisir un numéro valide.")
+        return
+
+    numero = int(saisie)
+
+    # Vérifier que le numéro existe dans la liste
+    if numero < 1 or numero > len(taches):
+        print(f"Erreur : le numéro doit être compris entre 1 et {len(taches)}.")
+        return
+
+    titre = taches[numero - 1]
+    confirmation = input(f"Supprimer la tâche « {titre} » ? (o/n) : ").strip().lower()
+
+    if confirmation == "o":
+        taches.pop(numero - 1)
+        print("Tâche supprimée avec succès.")
+    else:
+        print("Suppression annulée.")
 
 
 def main():
@@ -116,7 +144,7 @@ def main():
             rechercher_tache()
         elif choix == "4":
             supprimer_tache()
-        elif choix =="4":
+        elif choix =="5":
             modifier_tache()    
         elif choix == "0":
             print("Au revoir !")
